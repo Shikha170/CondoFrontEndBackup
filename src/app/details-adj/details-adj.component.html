@@ -1,0 +1,386 @@
+<app-common></app-common>
+<div class="topmost-div" style="height:83vh;width:75vw;overflow:auto;margin-left:70px;box-shadow: -8px 0 12px rgba(0, 0, 0, 0.1), 8px 0 12px rgba(0, 0, 0, 0.1);
+" [ngStyle]="{ left: isCollapsed ? '10%' : '16%', width: isCollapsed ? '80%' : '70%'}">
+   
+    <div class="quote-detail-container p-4 m-4">
+        <!-- Page Header -->
+        <div class="header text-white p-2 rounded" style="background:#4e83ab">
+          <h3 class="mb-0">Claim Details</h3>
+        </div>
+     
+        <!-- Quote Information Section -->
+        <div class="quote-info mt-4">
+          <h4 class="text-primary">Claim Information</h4>
+          <table class="table table-bordered">
+            <tr>
+              <th>Claim ID:</th>
+              <td>{{ claimData.claimId }}</td>
+            </tr>
+            <tr>
+              <th>Policy ID:</th>
+              <td>{{ claimData.policyId }}</td>
+            </tr>
+            <tr>
+              <th>Insured Name:</th>
+              <td class="text-cafatalize">{{ claimData.insuredName }}</td>
+            </tr>
+            <tr>
+              <th>Created Date:</th>
+              <td>{{claimData.createdDate | date: 'yyyy-MM-dd' }}</td>
+            </tr>
+            <tr>
+              <th>Contact Number:</th>
+              <td>{{ claimData.contactNumber}}</td>
+            </tr>
+            <tr>
+                <th>Address:</th>
+                <td>{{ claimData.lossLocationAddress}}</td>
+              </tr>
+              <tr>
+                <th>Loss Description:</th>
+                <td>{{ claimData.lossDescription}}</td>
+              </tr>
+              <!-- <tr>
+                <th>Photo Url:</th>
+                <a href="https://servicerestoration.com/wp-content/uploads/2023/05/Upper-Unit-Condo-Hurricane-Water-Damage-Service-Restoration-768x1024.jpg">Photo</a>
+              </tr>
+              <tr>
+                <th>Photo Documents:</th>
+                <a href="https://professional.sauder.ubc.ca/reca/docs/RECA-fundamentals-excerpt.pdf">Document</a>
+              </tr> -->
+              <!-- Show photo/doc based on each claim type -->
+
+<!-- Roof -->
+<!-- <tr *ngIf="claimData?.isRoofCovered">
+  <th>Roof Photo:</th>
+  <a href="https://th.bing.com/th/id/OIP.oQfU6FaKVxtFAP_dNhK6OwHaE8?rs=1&pid=ImgDetMain">Photo</a>
+</tr> -->
+
+
+<!-- Furniture -->
+<!-- <tr *ngIf="claimData?.isFurnitureCovered">
+  <th>Furniture damage Photo:</th>
+  <a href="https://somuchbetterwithage.com/wp-content/uploads/2019/08/badly-damaged-furniture-105.jpg">Photo</a>
+</tr> -->
+
+
+<!-- Transportation -->
+<!-- <tr *ngIf="claimData?.isTransportationCovered">
+  <th>Transportation Photo:</th>
+  <a href="https://th.bing.com/th/id/OIP.oIIeERpeyKm52HghUFEa6QHaE5?rs=1&pid=ImgDetMain">Photo</a>
+</tr>
+
+<tr *ngIf="claimData?.isTemporaryHousingCovered">
+  <th>Temporary Housing Photo:</th>
+  <a href="https://images.foxweather.com/static.foxweather.com/www.foxweather.com/content/uploads/2023/04/668/376/FL_Damage_A.png?ve=1&tl=1">Photo</a>
+</tr>
+
+<tr *ngIf="claimData?.isMealsCovered">
+  <th>Meals damage Photo:</th>
+  <a href="https://media.istockphoto.com/photos/chile-earthquake-damage-picture-id157583783?k=20&m=157583783&s=612x612&w=0&h=OqaqIZAGlDmGcCu37PQMm9YinnZBhDaYZxORhk_yP9o=">Photo</a>
+</tr>
+
+<tr *ngIf="claimData?.isWallsCovered">
+  <th>Walls damage Photo:</th>
+  <a href="https://th.bing.com/th/id/OIP.SZCO0oZkhi90MYqOKfvagwHaFc?rs=1&pid=ImgDetMain">Photo</a>
+</tr>
+
+<tr *ngIf="claimData?.isElectronicsCovered">
+  <th>Electronics damage Photo:</th>
+  <a href="https://th.bing.com/th/id/OIP.5TCGx54DILw83PXOYX_oIgAAAA?rs=1&pid=ImgDetMain">Photo</a>
+</tr>
+
+<tr *ngIf="claimData?.isPropertyDamageToOthersCovered">
+  <th>Property Damage Photo:</th>
+  <a href="https://www.assetprotectionplanners.com/wp-content/uploads/2015/09/property-damage-1024x683.jpg">Photo</a>
+</tr>
+<tr *ngIf="claimData?.isBodilyInjuryCovered">
+  <th>Bodily Injured Photo:</th>
+  <a href="https://gilleslaw.com/wp-content/uploads/2020/04/assault-inflicting-serious-bodily-injury-480x320.jpg">Photo</a>
+</tr>
+<tr *ngIf="claimData?.isLegalDefenseCostsCovered">
+  <th>Legal Defence Photo:</th>
+  <a href="https://th.bing.com/th/id/OIP.JRn71ZR8HDA6WOWzY3OlUwHaEK?rs=1&pid=ImgDetMain">Photo</a>
+</tr> -->
+<h4 class="text-primary pt-2">Damage Photos</h4>
+<div class="photo-grid">
+  <div *ngFor="let photo of claimData.uploadPhotos" class="photo-item">
+    <img [src]="'http://localhost:5158/' + photo" alt="pic"
+    (error)="onImageError($event,photo)"
+    (Load)="onImageLoad($event,photo)"
+    
+    >
+  </div>
+</div>
+<!-- Add similar rows for other items like Walls, Electronics, Meals, etc. -->
+
+          </table>
+        </div>
+     
+        <!-- Insured Information Section -->
+         
+        <h4 class="text-primary">Requested claim coverage</h4>
+        <!-- <div class="insured-info mt-4">
+          
+          <h4 class="text-primary">Incident Information</h4>
+     
+            <table class="table table-bordered">
+            <tr>
+              <th>Insured Name:</th>
+              <td>{{ quoteData.insureds[0]?.name }}</td>
+            </tr>
+            <tr>
+              <th>Contact Info:</th>
+              <td>{{ quoteData.insureds[0]?.contactInfo }}</td>
+            </tr>
+            <tr>
+              <th>Business Type:</th>
+              <td>{{ quoteData.insureds[0]?.businessType }}</td>
+            </tr>
+          </table>
+        </div> -->
+        <div class="incident-details">
+
+            <table class="coverage-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Item</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Loss of Use Items -->
+                  <tr>
+                    <td rowspan="3">Loss of Use</td>
+                    <td>Temporary Housing</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isTemporaryHousingCovered"
+                        [class.fa-times]="!claimData?.isTemporaryHousingCovered"
+                        [style.color]="claimData?.isTemporaryHousingCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Meals</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isMealsCovered"
+                        [class.fa-times]="!claimData?.isMealsCovered"
+                        [style.color]="claimData?.isMealsCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Transportation</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isTransportationCovered"
+                        [class.fa-times]="!claimData?.isTransportationCovered"
+                        [style.color]="claimData?.isTransportationCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+          
+                  <!-- Damage Items -->
+                  <tr>
+                    <td rowspan="4">Damage Items</td>
+                    <td>Walls</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isWallsCovered"
+                        [class.fa-times]="!claimData?.isWallsCovered"
+                        [style.color]="claimData?.isWallsCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Roof</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isRoofCovered"
+                        [class.fa-times]="!claimData?.isRoofCovered"
+                        [style.color]="claimData?.isRoofCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Electronics</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isElectronicsCovered"
+                        [class.fa-times]="!claimData?.isElectronicsCovered"
+                        [style.color]="claimData?.isElectronicsCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Furniture</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isFurnitureCovered"
+                        [class.fa-times]="!claimData?.isFurnitureCovered"
+                        [style.color]="claimData?.isFurnitureCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+          
+                  <!-- Liability Items -->
+                  <tr>
+                    <td rowspan="3">Liability Items</td>
+                    <td>Bodily Injury</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isBodilyInjuryCovered"
+                        [class.fa-times]="!claimData?.isBodilyInjuryCovered"
+                        [style.color]="claimData?.isBodilyInjuryCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Property Damage to Others</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isPropertyDamageToOthersCovered"
+                        [class.fa-times]="!claimData?.isPropertyDamageToOthersCovered"
+                        [style.color]="claimData?.isPropertyDamageToOthersCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Legal Defense Costs</td>
+                    <td>
+                      <i
+                        class="fa"
+                        [class.fa-check]="claimData?.isLegalDefenseCostsCovered"
+                        [class.fa-times]="!claimData?.isLegalDefenseCostsCovered"
+                        [style.color]="claimData?.isLegalDefenseCostsCovered ? 'green' : 'red'"
+                      ></i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+        <!-- Financial Information Section -->
+        <div class="financial-info mt-4">
+          <h4 class="text-primary">Claim Payment Breakdown</h4>
+          <table class="calculative-table ms-2">
+            <tr>
+              <th>Details</th>
+              <th>Amount (₹)</th>
+            </tr>
+            <tr>
+              <td>Damage Expense</td>
+              <td>{{claimData?.damageExpense || 0 }}</td>
+            </tr>
+            <tr>
+              <td>Loss Expense</td>
+              <td>{{claimData?.lossExpense || 0 }}</td>
+            </tr>
+            <tr>
+              <td>Liability Expense</td>
+              <td>{{claimData?.liabilityExpense || 0 }}</td>
+            </tr>
+            <tr>
+              <td><strong>Loss Reserve</strong></td>
+              <td><strong>{{ getSubtotal(claimData) }}</strong></td>
+            </tr>
+            <hr class="custom-hr" />
+            <tr>
+              <td>Deductible</td>
+              <td>{{claimData?.deductible || 0 }}</td>
+            </tr>
+           
+            <tr>
+              <td>Adjuster Fees</td>
+              <td>{{claimData?.expenseReserve*0.5}}</td>
+            </tr>
+            <tr>
+              <td>Legal and Administrative Costs</td>
+              <td>{{claimData?.expenseReserve*0.5}}</td>
+            </tr>
+
+            <tr>
+              <td><strong>Expense Reserve</strong></td>
+              <td><strong>{{claimData?.expenseReserve || 0 }}</strong></td>
+            </tr>
+            <hr class="custom-hr" />
+            <tr>
+              <td><strong>Total Claim Amount</strong></td>
+              <td><strong>{{claimData?.claimAmount}}</strong></td>
+            </tr>
+          </table>
+        </div>
+     
+        <!-- Actions Section -->
+        <div class="actions mt-5 text-center">
+          <p-button label="Edit Claim" class="me-3" severity="primary" (click)="editClaim()" />
+
+          <p-button
+              label="Go Back"
+              severity="secondary"
+              [routerLink]="'/adjuster-table'"
+          ></p-button>
+        </div>
+      </div>
+     
+</div>
+<p-dialog [(visible)]="displayModal" modal="true" header="Edit Claim">
+    <form #quoteForm="ngForm">
+        <table class="table table-bordered">
+           
+            <tr>
+                <th>Claim ID:</th>
+                <td>{{ claimData.claimId }}</td>
+            </tr>
+            <tr>
+                <th>Insured Name:</th>
+                <td>{{ claimData.insuredName }}</td>
+            </tr>
+            <tr>
+                <th>Start Date:</th>
+                <td>{{ claimData.filingDate | date: 'yyyy-MM-dd' }}</td>
+            </tr>
+            <tr>
+                <th>Claim Status:</th>
+                <td>{{claimData.claimStatus}}</td>
+            </tr>
+            <tr>
+              <th>Coverage Limit:</th>
+              <td>{{claimData.coverageLimit}}</td>
+          </tr>
+            <tr>
+                <th>Claim Amount:</th>
+                <td>
+                    <input type="number" [(ngModel)]="claimData.claimAmount" name="claimAmount">
+                </td>
+            </tr>
+            <tr>
+              <th>Status:</th>
+              <td>
+                  <select [(ngModel)]="claimData.status" name="status">
+                    <option value="Pending">Pending</option>
+                    <option value="Declined">Declined</option>
+                    <option value="Approved">Approved</option>
+                    
+                  </select>
+              </td>
+          </tr>
+        </table>
+        <button type="button" class="btn btn-primary" (click)="saveClaim()">Save</button>
+        <button type="button" class="btn btn-secondary" (click)="displayModal=false">Cancel</button>
+    </form>
+</p-dialog>
+ 
+ 

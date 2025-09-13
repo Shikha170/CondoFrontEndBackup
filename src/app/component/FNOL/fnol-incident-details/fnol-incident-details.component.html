@@ -1,0 +1,202 @@
+<div class="container-fluid">
+  <div class="row min-vh-100 flex-nowrap" [class.followup-visible]="showFollowUp">
+    <!-- Left: Incident Form -->
+    <div class="incident-form px-2 py-1 border-end">
+      <h2 class="pt-0 pl-0 pb-5 fw-bold fs-3" style="color: #5F99AE;">Incident Details</h2>
+      <form #incidentForm="ngForm" style="font-size:1.0rem;">
+
+        <!-- Date -->
+        <!-- <div class="mb-4">
+          <label class="form-label fw-semibold">Date of Incident</label>
+          <input class="form-control" type="date" name="date" [(ngModel)]="date" required />
+        </div> -->
+
+        <!-- Time -->
+        <!-- <div class="mb-4">
+          <label class="form-label fw-semibold">Time of Incident</label>
+          <input class="form-control" type="time" name="time" [(ngModel)]="time" required />
+        </div> -->
+
+        <!-- Location -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Location of Incident</label>
+          <input class="form-control" type="text" name="lossLocationAddress" [(ngModel)]="lossLocationAddress" required />
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Apartment/Unit Number</label>
+          <input class="form-control" type="text" name="apartmentUnit" [(ngModel)]="apartmentUnit" required />
+        </div>
+        <!-- Insured Present -->
+        <!-- <div class="mb-4">
+          <label class="form-label fw-semibold">Was the insured present?</label><br />
+          <div class="form-check form-check-inline mt-2">
+            <input type="radio" class="form-check-input" name="insuredPresent" [(ngModel)]="insuredPresent" [value]="true" required />
+            <label class="form-check-label">Yes</label>
+          </div>
+          <div class="form-check form-check-inline mt-2">
+            <input type="radio" class="form-check-input" name="insuredPresent" [(ngModel)]="insuredPresent" [value]="false" />
+            <label class="form-check-label">No</label>
+          </div>
+        </div> -->
+
+        <!-- ✅ Type of Incident Checkboxes -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Type of Incident</label><br />
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="incidentDamage" name="incidentDamage" [(ngModel)]="incidentTypes.damage" />
+            <label class="form-check-label" for="incidentDamage">Damage to Structural Belongings or Personal Belongings</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="incidentLiability" name="incidentLiability" [(ngModel)]="incidentTypes.liability" />
+            <label class="form-check-label" for="incidentLiability">Damage to Liability (injury to others)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="incidentLoss" name="incidentLoss" [(ngModel)]="incidentTypes.loss" />
+            <label class="form-check-label" for="incidentLoss">Loss of Use(Additional Living Expense)</label>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Brief Description</label>
+          <textarea class="form-control" rows="4" name="lossDescription" [(ngModel)]="lossDescription" required></textarea>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between pb-5">
+          <button class="btn btn-secondary px-4 py-2" type="button" (click)="prevStep()">Back</button>
+          <button
+  class="btn btn-primary px-4 py-2"
+  type="button"
+  [disabled]="!incidentForm.valid"
+  (click)="revealFollowUp(incidentForm)"
+>
+  Next
+</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Follow-up Dynamic Content -->
+    <div class="followup-container" style="padding: 0%;">
+      <div class="followup-slide" style="padding-bottom: 0%;">
+        <div style="padding-left: 20px; padding-top:5px;">
+          <h3 class="fw-bold fs-3 pt-0 pb-1" style="color:#5F99AE">Follow-Up Questions</h3>
+
+          <!-- LOSS/DAMAGE TO PERSONAL BELONGINGS -->
+          <div *ngIf="incidentTypes.damage" class="mb-4">
+            <h5 class="fw-semibold pt-3">Damage to Belongings</h5>
+            <label class="form-label fw-light">Select damaged items</label>
+            <div class="dropdown mb-2">
+              <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                Choose items
+              </button>
+              <ul class="dropdown-menu">
+                <li *ngFor="let item of damageItemOptions">
+                  <a class="dropdown-item" href="#" (click)="addType(item, selectedDamageItems); $event.preventDefault()">
+                    <input class="form-check-input me-2" type="checkbox" [checked]="selectedDamageItems.includes(item)" />
+                    {{ item }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="mb-3">
+              <span class="badge bg-primary me-2 mb-2 d-inline-flex align-items-center" *ngFor="let selected of selectedDamageItems">
+                {{ selected }}
+                <button type="button" class="btn-close btn-close-white ms-2" aria-label="Remove"
+                        (click)="removeType(selected, selectedDamageItems)"></button>
+              </span>
+            </div>
+            <label class="form-label fw-light">Describe how it happened?</label>
+            <textarea class="form-control mb-3" rows="3" [(ngModel)]="damageNotes"></textarea>
+            <label class="form-label fw-light">Total expense incurred (USD)</label>
+            <input class="form-control mb-3" type="number" [(ngModel)]="damageExpense" min="0" placeholder="e.g. 250" />
+          </div>
+
+          <!-- LIABILITY SECTION -->
+          <div *ngIf="incidentTypes.liability" class="mb-4">
+            <h5 class="fw-semibold">Liability</h5>
+            <label class="form-label fw-light">Select type of incident</label>
+            <div class="dropdown mb-2">
+              <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                Choose incident type
+              </button>
+              <ul class="dropdown-menu">
+                <li *ngFor="let item of liabilityItemOptions">
+                  <a class="dropdown-item" href="#" (click)="addType(item, selectedLiabilityItems); $event.preventDefault()">
+                    <input class="form-check-input me-2" type="checkbox" [checked]="selectedLiabilityItems.includes(item)" />
+                    {{ item }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="mb-3">
+              <span class="badge bg-primary me-2 mb-2 d-inline-flex align-items-center" *ngFor="let selected of selectedLiabilityItems">
+                {{ selected }}
+                <button type="button" class="btn-close btn-close-white ms-2" aria-label="Remove"
+                        (click)="removeType(selected, selectedLiabilityItems)"></button>
+              </span>
+            </div>
+            <label class="form-label fw-light">Name of affected party</label>
+            <input class="form-control mb-3" type="text" [(ngModel)]="affectedPersonName" />
+            <label class="form-label fw-light">Contact of affected party</label>
+            <input class="form-control mb-3" type="text" [(ngModel)]="affectedPersonContact" />
+            <label class="form-label fw-light">Did they require medical attention?</label>
+            <input class="form-control mb-3" type="text" [(ngModel)]="requiredMedical" />
+            <label class="form-label fw-light">Estimated damages claimed</label>
+            <input class="form-control mb-3" type="text" [(ngModel)]="estimatedClaim" />
+            <label class="form-label fw-light">Explain how was the visitor affected?</label>
+            <textarea class="form-control mb-3" rows="3" [(ngModel)]="liabilityImpact"></textarea>
+            <label class="form-label fw-light">Total expense incurred (USD)</label>
+            <input class="form-control mb-3" type="number" [(ngModel)]="liabilityExpense" min="0" placeholder="e.g. 1200" />
+          </div>
+
+          <!-- LOSS OF USE -->
+          <div *ngIf="incidentTypes.loss" class="mb-4">
+            <h5 class="fw-semibold pt-3">Loss of Use</h5>
+            <label class="form-label fw-light">Select covered expenses</label>
+            <div class="dropdown mb-2">
+              <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                Choose expenses
+              </button>
+              <ul class="dropdown-menu">
+                <li *ngFor="let item of lossOfUseOptions">
+                  <a class="dropdown-item" href="#" (click)="addType(item, selectedLossOfUseItems); $event.preventDefault()">
+                    <input class="form-check-input me-2" type="checkbox" [checked]="selectedLossOfUseItems.includes(item)" />
+                    {{ item }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="mb-3">
+              <span class="badge bg-primary me-2 mb-2 d-inline-flex align-items-center" *ngFor="let selected of selectedLossOfUseItems">
+                {{ selected }}
+                <button type="button" class="btn-close btn-close-white ms-2" aria-label="Remove"
+                        (click)="removeType(selected, selectedLossOfUseItems)"></button>
+              </span>
+            </div>
+            <label class="form-label fw-light">Explain why the residence is uninhabitable</label>
+            <textarea class="form-control mb-3" rows="3" [(ngModel)]="lossNotes"></textarea>
+            <label class="form-label fw-light">Total expense incurred (USD)</label>
+            <input class="form-control mb-3" type="number" [(ngModel)]="lossExpense" min="0" placeholder="e.g. 600" />
+          </div>
+
+          <!-- Continue Button -->
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="fw-bold text-dark fs-5">
+              Total Claimed Expense: ${{ getTotalExpense() || 0 }}
+            </div>
+            <button
+            class="btn btn-primary px-4 py-2"
+            type="button"
+            [disabled]="!followUpIsValid()"
+            (click)="nextStep()"
+          >
+            Continue
+          </button>          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

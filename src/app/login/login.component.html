@@ -1,0 +1,79 @@
+<div class="container">
+  <!-- Left Section -->
+  <div class="left ">
+    <p>Hello, Welcome!</p>
+    <a href="">{{ isSignup ? 'Already have an account?' : "Don't have an account?" }}</a>
+    <button (click)="toggleSignup()">{{ isSignup ? 'Login' : 'Register' }}</button>
+
+     <!-- Footer Section -->
+     <div class="footer mt-6">
+      <p style="font-size: 12px;margin-top:100px;">© 2025 Condo Owners Services - All rights reserved.</p>
+      <p style="font-size:12px;">Phone: (844) 777-8323 | Fax: (844) 777-6267 | Email: Condo&#64;gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Right Section -->
+  <div class="right">
+    <div *ngIf="isSignup">
+      <h1>Register</h1>
+      <div class="input-container">
+        <i class="fa fa-user"></i>
+        <input type="text" placeholder="User Name" [(ngModel)]="username" required/>
+      </div>
+      <div class="input-container">
+        <i class="fa fa-envelope"></i>
+        <input type="email" placeholder="Email" [(ngModel)]="email" required/>
+      </div>
+      <div class="input-container">
+        <i class="fa fa-lock"></i>
+        <input type="password" placeholder="Password" [(ngModel)]="password" required/>
+      </div>
+     
+      
+      <div class="form-check mt-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="isAdjuster"
+          id="AdjusterCheck"
+          style="width: 15px !important; border: 1px solid white;"
+        />
+        <label class="form-check-label" style="color: white;"for="AdjusterCheck">Sign in as Adjuster</label>
+      </div>
+      <div class="input-container mt-3" *ngIf="isAdjuster">
+        <i class="fa fa-key"></i>
+        <input type="text" placeholder="Enter Adjuster Key" [(ngModel)]="AdjusterKey"required/>
+      </div>
+      <a><button (click)="signup()">Register</button></a>
+    </div>
+
+    <div *ngIf="!isSignup">
+      <h1>Login</h1>
+      <div class="input-container">
+        <i class="fa fa-user"></i>
+        <input type="text" placeholder="Username" [(ngModel)]="username" required/>
+      </div>
+      <div class="input-container">
+        <i class="fa fa-lock"></i>
+        <input type="password" placeholder="Password" [(ngModel)]="password" required/>
+      </div>
+      <div class="form-check mt-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="isAdjuster"
+          id="AdjusterCheck"
+          style="width: 15px !important; border: 1px solid white;"
+        />
+        <label class="form-check-label" style="color:white;" for="AdjusterCheck">Sign in as Adjuster</label>
+      </div>
+      <div class="input-container mt-3" *ngIf="isAdjuster">
+        <i class="fa fa-key"></i>
+        <input type="text" placeholder="Enter Adjuster Key" [(ngModel)]="AdjusterKey" required/>
+      </div>
+      <a><button (click)="login()">Login</button></a>
+    </div>
+
+   
+  </div>
+</div>

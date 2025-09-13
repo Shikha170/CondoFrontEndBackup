@@ -1,0 +1,82 @@
+<div class="pricing-container">
+    <h2>Pricing</h2>
+    <p class="sub-text">
+      Sign-up in less than 30 seconds. Try out our 7 days risk free trial. <br />
+      Upgrade at anytime, no questions, no hassle.
+    </p>
+    <button class="popular-btn">Popular Plan</button>
+ 
+ 
+     
+ 
+ 
+    <div class="plan-cards">
+      <div class="card" *ngFor="let plan of plans" [ngClass]="{ 'highlighted': plan.type === 'Standard' }">
+        <h3>{{ plan.type }}</h3>
+        <h1><span class="dollar">$</span>{{ plan.price }}<span class="duration">/mo</span></h1>
+        <ul>
+          <li *ngFor="let feature of plan.features">✔ {{ feature }}</li>
+        </ul>
+        <div class="btn-group">
+          <button class="view-btn" (click)="openPopup(plan)">View Details</button>
+         <button class="add-btn"(click)=" openTermsPopup()">Add</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="popup" [class.show]="showPopup">
+      <div class="popup-content">
+        <h3>{{ selectedPlan?.type }} Plan Details</h3>
+        <ul>
+          <li *ngFor="let feature of selectedPlan?.features">✔ {{ feature }}</li>
+        </ul>
+        <button class="close-btn" (click)="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div
+  class="floating-cart"
+  id="draggable-cart"
+  (mousedown)="startDrag($event)"
+>
+  <h4>Premium Summary</h4>
+  <p>Selected Plan: <strong>Standard</strong></p>
+  <p>Price: <strong>$99/mo</strong></p>
+  <button class="checkout-btn">Proceed</button>
+</div>
+ 
+ 
+<div class="terms-popup" *ngIf="showPopup">
+  <div class="popup-box">
+    <h2><i class="fab fa-twitter"></i> Twitter Terms of Service</h2>
+ 
+    <div class="terms-content">
+      <p><strong>If you live in the United States,</strong> the Twitter User Agreement comprises these
+        <a href="#">Terms of Service</a>, our <a href="#">Privacy Policy</a>, the <a href="#">Twitter Rules</a> and all incorporated policies.
+      </p>
+      <p><strong>If you live in the European Union or otherwise outside the United States,</strong> the Twitter User Agreement comprises these
+        <a href="#">Terms of Service</a>, our <a href="#">Privacy Policy</a>, the <a href="#">Twitter Rules</a> and all incorporated policies.
+      </p>
+ 
+      <h3>Terms of Services</h3>
+      <p><strong>If you live in the United States</strong></p>
+      <p>These Terms of Service govern your access to and use of our services, including websites, apps, emails, notifications, and more...</p>
+ 
+      <h4>1. Who May Use the Services</h4>
+      <p>You may use the Services only if you agree to form a binding contract...</p>
+    </div>
+ 
+    <div class="terms-actions">
+      <label class="agree-checkbox">
+        <input type="checkbox" [(ngModel)]="agreedToTerms" />
+        I agree to the Terms
+      </label>
+      <div class="button-group">
+        <button (click)="downloadQuote()">Download</button>
+        <button (click)="confirmDecline()">Decline</button>
+        <button [disabled]="!agreedToTerms" (click)="acceptTerms()">Accept</button>
+      </div>
+    </div>
+  </div>
+</div>

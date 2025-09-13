@@ -1,0 +1,78 @@
+/* Left Section (Incident Form) */
+.incident-form {
+  flex: 1 1 100%;
+  max-width: 100%;
+  transition: all 0.5s ease;
+  z-index: 2;
+  background-color: white;
+  overflow-y: auto;
+  height: 80vh;
+}
+
+/* When follow-up is visible, shrink incident form on larger screens */
+.followup-visible .incident-form {
+  flex: 1 1 50%;
+  max-width: 50%;
+}
+
+/* Right Section (Follow-up) */
+.followup-container {
+  width: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  z-index: 1;
+  background-color: #ffffff;
+  border-left: 0px solid #dee2e6;
+  height:95vh;
+}
+
+/* When follow-up is visible */
+.followup-visible .followup-container {
+  width: 50%;
+  max-width: 50%;
+}
+
+/* Follow-up inner panel */
+.followup-slide {
+  height: 80vh;
+  overflow-y: auto;
+  animation: slideIn 0.5s ease forwards;
+  padding: 0rem;
+}
+
+/* Slide animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .incident-form,
+  .followup-container,
+  .followup-visible .incident-form,
+  .followup-visible .followup-container {
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.badge {
+  font-size: 0.95rem;
+  padding: 0.5em 0.75em;
+}
+.btn-close {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.mb-4{
+  font-size: 1.0rem;
+}

@@ -1,0 +1,155 @@
+
+<div class="container-fluid px-2" style="background-color: #f8f9fa;">
+  <div class="shadow p-4 bg-white rounded" style="max-width:100%;">
+
+    
+    <!-- 🔒 Preview Container Target for PDF -->
+    <div id="claim-preview-content">
+
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="fw-bold fs-3 mb-0" style="color:#5F99AE ;">Claim Preview</h2>
+        <div class="text-muted">Policy ID: {{policyData.PolicyId}}</div>
+      </div>
+      <hr />
+
+      <!-- Top Section -->
+      <div class="row mb-2 pt-2">
+        <!-- Left: Profile Photo -->
+        <!-- <div class="col-md-3 text-center">
+          <img [src]="profilePictureUrl" class="img-fluid rounded shadow" alt="Profile" style="max-height: 200px;">
+           dateOfBirth: this.dateOfBirth,
+     
+        </div> -->
+
+        <!-- Right: Client + Policy Info -->
+        <div class="col-md-12">
+          <h5 class="text-secondary mb-2">Client Info</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Name:</strong> {{ policyData.insuredName }}</p>
+              <p><strong>filingDate:</strong> {{ policyData.dateOfBirth}}</p>
+              <p><strong>Address:</strong> {{incidentData.lossLocationAddress}}</p>
+            </div>
+            <div class="col-md-6 ps-md-5">
+              <p><strong>Contact:</strong> {{policyData.contactNumber}}</p>
+              <p><strong>Email:</strong> {{ policyData.email}}</p>
+              <p><strong>Expiration Date:</strong> {{policyData.expirationDate}}</p>
+            </div>
+          </div>
+
+          <!-- <h5 class="text-secondary mt-1">Policy Info</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Policy Number:</strong> {{ policyInfo.number }}</p>
+              <p><strong>Effective:</strong> {{ policyInfo.effectiveDate }}</p>
+              <p><strong>Coverage:</strong> {{ policyInfo.coverageLimit }}</p>
+            </div>
+            <div class="col-md-6 ps-md-5">
+              <p><strong>Type:</strong> {{ policyInfo.type }}</p>
+              <p><strong>Expiry:</strong> {{policyData.expirationDate}}</p>
+              <p><strong>Deductible:</strong> {{ policyInfo.deductible }}</p>
+            </div>
+          </div> -->
+        </div>
+      </div>
+
+      <hr />
+
+<!-- Damage to Belongings -->
+<div *ngIf="incidentData?.incidentTypes?.damage" class="mb-2 pt-1">
+  <h5 class="text-secondary">Damage to Belongings</h5>
+  <p><strong>Items:</strong> {{ incidentData.selectedDamageItems?.join(', ') }}</p>
+  <p><strong>Notes:</strong> {{ incidentData.damageNotes }}</p>
+  <p><strong>Expense:</strong> ${{ incidentData.damageExpense }}</p>
+</div>
+
+<!-- Loss of Use -->
+<div *ngIf="incidentData?.incidentTypes?.loss" class="mb-4">
+  <h5 class="text-secondary">Loss of Use</h5>
+  <p><strong>Expenses:</strong> {{ incidentData.selectedLossOfUseItems?.join(', ') }}</p>
+  <p><strong>Notes:</strong> {{ incidentData.lossNotes }}</p>
+  <p><strong>Expense:</strong> ${{ incidentData.lossExpense }}</p>
+</div>
+
+<!-- Liability -->
+<div *ngIf="incidentData?.incidentTypes?.liability" class="mb-4">
+  <h5 class="text-secondary">Liability</h5>
+  <p><strong>Types:</strong> {{ incidentData.selectedLiabilityItems?.join(', ') }}</p>
+  <!-- <p><strong>Party Name:</strong> {{ incidentData.affectedPersonName }}</p>
+  <p><strong>Contact:</strong> {{ incidentData.affectedPersonContact }}</p>
+  <p><strong>Medical Attention:</strong> {{ incidentData.requiredMedical }}</p> -->
+  <p><strong>Claimed Amount:</strong> {{ incidentData.estimatedClaim }}</p>
+  <p><strong>Visitor Impact:</strong> {{ incidentData.liabilityImpact }}</p>
+  <p><strong>Expense:</strong> ${{ incidentData.liabilityExpense }}</p>
+</div>
+
+      <hr />
+
+      <!-- Reserve Table -->
+      <h5 class="text-secondary pt-3 pb-2">Reserve Summary</h5>
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Total Asked Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fw-bold text-primary">
+            <!-- <td>Total</td>
+            <td colspan="2"></td> -->
+            <td>${{ totalExpense }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr />
+
+       <!-- Uploaded Evidence -->
+       <h5 class="text-secondary mb-2 mt-3">Uploaded Evidence</h5>
+ 
+       <!-- <p><strong>Documents:</strong></p>
+       <ul>
+         <li *ngFor="let doc of uploadedDocs">{{ doc }}</li>
+       </ul> -->
+  
+       <!-- <p class="mt-2"><strong>Photos:</strong></p>
+       <ul>
+         <li *ngFor="let photo of uploadData.uploads">
+           <img [src]="'http://localhost:5158/'+ photo" alt="pic" style="height: 50px;width: 50px;">
+         </li>
+       </ul> -->
+       <h4 class="text-primary pt-2">Damage Photos</h4>
+<div class="photo-grid">
+  <div *ngFor="let photo of uploadData.uploads" class="photo-item">
+    <img [src]="'http://localhost:5158/' + photo" alt="pic">
+  </div>
+</div>
+  
+      <!-- Uploaded Evidence -->
+      <!-- <h5 class="text-secondary mb-2 mt-3">Uploaded Evidence</h5> -->
+
+      <!-- <p><strong>Documents:</strong></p>
+      <ul>
+        <li *ngFor="let doc of uploadedDocs">{{ doc }}</li>
+      </ul>
+
+      <p class="mt-2"><strong>Photos:</strong></p>
+      <ul>
+        <li *ngFor="let photo of uploadedPhotos">{{ photo.name }}</li>
+      </ul> -->
+    </div>
+
+
+
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-between mt-5">
+      <button class="btn btn-secondary" (click)="prev.emit()">Back</button>
+      <button class="btn btn-primary" (click)="onSubmit()">File Claim</button>
+    </div>
+
+  </div>
+
+ 
+</div>

@@ -1,0 +1,70 @@
+<div class="container flex-column pt-0">
+  <h1 class="fs-3 fw-bold pb-2" style="color: #5F99AE;">Upload Evidence</h1>
+
+  <!-- File Upload -->
+  <!-- <div class="mb-3">
+    <label class="form-label">Upload Documents</label>
+    <input class="form-control" type="file" (change)="onFileSelect($event)" multiple />
+  </div> -->
+
+  <!-- File List -->
+  <!-- <div *ngIf="uploadedFiles.length > 0" class="mb-4">
+    <h6 class="mb-2">Uploaded Documents:</h6> -->
+    <!-- <ul class="list-group">
+      <li *ngFor="let fileEntry of uploadedFiles; let i = index" class="list-group-item d-flex justify-content-between align-items-start py-2">
+        <div>
+          <button class="btn btn-link p-0" (click)="toggleFileContent(fileEntry)">
+            {{ fileEntry.file.name }}
+          </button>
+          <div *ngIf="fileEntry.contentVisible" class="mt-2">
+            <ng-container *ngIf="isPdf(fileEntry.file)">
+              <iframe
+                *ngIf="fileEntry.previewUrl"
+                [src]="fileEntry.previewUrl"
+                width="100%"
+                height="300px"
+                style="border: 1px solid #ccc;"
+              ></iframe>
+            </ng-container>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger ms-2" (click)="removeFile(i)" title="Remove file">&times;</button>
+      </li>
+    </ul> -->
+  <!-- </div> -->
+
+  <!-- Photo Upload -->
+  <div class="mb-3">
+    <label class="form-label">Upload Photos</label>
+    <input class="form-control" type="file" (change)="onPhotoSelect($event)" accept="image/*" multiple />
+  </div>
+
+  <!-- Photo Preview -->
+  <!-- <div class="row mb-4">
+    <div class="col-md-3 mb-2 position-relative" *ngFor="let photo of uploadedPhotos; let i = index">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-1" aria-label="Close" (click)="removePhoto(i)"></button>
+      <img [src]="photo.preview" class="img-fluid rounded border" />
+      <p class="text-muted small mt-1 mb-0">{{ photo.file.name }}</p>
+    </div>
+  </div> -->
+  <!-- Added -->
+  <p-fileupload name="demo[]"
+  url="https://www.primefaces.org/cdn/api/upload.php"
+  (onUpload)="onUpload($event)" [multiple]="true" accept="image/*"
+  maxFileSize="1000000" mode="advanced">
+  <ng-template #empty>
+      <div class="h-20">Drag and drop files to here to upload.</div>
+  </ng-template>
+  <ng-template #content>
+      <ul *ngIf="uploadedFiles.length">
+          <li *ngFor="let file of uploadedFiles"> Completed
+          </li>
+      </ul>
+  </ng-template>
+</p-fileupload>
+  <!-- Navigation Buttons -->
+  <div class="d-flex justify-content-between border-top">
+    <button class="btn btn-secondary" type="button" (click)="prevStep()">Back</button>
+    <button class="btn btn-primary" type="button" (click)="nextStep()">Next</button>
+  </div>
+</div>

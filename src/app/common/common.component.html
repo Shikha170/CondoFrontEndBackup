@@ -1,0 +1,134 @@
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+/>
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <div [class.collapsed]="isCollapsed" class="sidebar">
+      <div class="logo m-0">
+        <span class="icon ms-1 mt-4" (click)="toggleSidebar()" style="color: #4e83ab; font-size: 1.5rem; cursor: pointer;">☰</span>
+        <a class="navbar-brand mt-2" style="color:#4e83ab; display: flex; align-items: center;">
+        <img src="https://companieslogo.com/img/orig/BRT-b2c09f06.png?t=1664946436" alt="" width="40" height="30" class="me-2 mt-1">
+        <span *ngIf="!isCollapsed" style="font-size: 1.3rem; font-weight: bold; "class="brand-name mt-3">CondoCare</span>
+
+        </a>
+      </div>
+      <hr class="border-gray-300 pt-2 pb-2" />
+      <div class="dash-menu px-1" style="height:340px">
+        <ul class="list-none p-0 m-0">
+            <!-- Dashboard Option -->
+            <li>
+                <a [routerLink]="['/dashboard']"
+                    pRipple
+                    class="flex items-center cursor-pointer py-3 text-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                >
+                    <i class="pi pi-th-large mr-3 text-lg" style="margin-top: 5px;"></i>
+                    <span class="font-medium" style="margin-top: 2px;">Dashboard</span>
+                </a>
+            </li>
+
+         
+             <!-- Messages Option -->
+             <li>
+                <a [routerLink]="['/fnol']"
+                    pRipple
+                    class="flex items-center cursor-pointer py-3 text-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                >
+                    <i class="pi pi-envelope mr-3 text-lg" style="margin-top: 5px;"></i>
+                    <span class="font-medium" style="margin-top: 2px;">Get Claim</span>
+                </a>
+            </li>
+
+            <!-- Customer Option -->
+            <li>
+                <a [routerLink]="['view-customer']"
+                    pRipple
+                    class="flex items-center cursor-pointer py-3 text-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                >
+                    <i class="pi pi-users mr-3 text-lg" style="margin-top: 5px;"></i>
+                    <span class="font-medium" style="margin-top: 2px;">View Profile</span>
+                </a>
+            </li>
+            <!-- Claims Option -->
+            <li>
+                <a [routerLink]="['/table-list2']"
+                    pRipple
+                    class="flex items-center cursor-pointer py-3 text-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                >
+                    <i class="pi pi-file mr-3 text-lg" style="margin-top: 5px;"></i>
+                    <span class="font-medium" style="margin-top: 2px;">All Claims</span>
+                </a>
+            </li>
+
+            <!-- Questions Option -->
+            <!-- <li>
+                <a
+                    pRipple
+                    class="flex items-center cursor-pointer py-3 text-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                >
+                    <i class="pi pi-question-circle mr-3 text-lg" style="margin-top: 6px;"></i>
+                    <span class="font-medium" style="margin-top:1px;">FAQ</span>
+                </a>
+            </li> -->
+        </ul>
+    </div>
+    
+    </div>
+ 
+    <div class="main-content">
+
+   
+      <div class="navbar">
+        <div class="user-info">
+          <!-- <i class="fa-solid fa-bell"></i> -->
+         
+          <i class="fas fa-user-circle profile-icon"></i>
+          <span class="user-name">{{this.selectedUser.username}}</span>
+          <button (click)="logout()" [routerLink]="['/']"class="btn">Logout</button>
+          <div class="position-relative">
+            <i class="bi bi-bell-fill fs-5 " (click)="getNoti()" id="notificationIcon"></i> 
+            <div id="notificationPopup" class="notification-container" [style.display]="showNotifications ? 'block' : 'none'">
+
+              <div class="arrow-up"></div>
+
+              
+              <ul id="notificationList" class="list-unstyled">
+                <li
+               
+                  class="notification-item"
+                  *ngFor="let notification of notifications; let i = index"
+                  [attr.data-expanded]="false"
+                  [attr.data-index]="i"
+                  (click)="toggleNotification(i,$event)"
+                  [ngStyle]="{ 'color': '#4e83ab' }"
+                >
+                  🔔 {{  notification.notificationName }}
+                  <p class="notification-id"><strong>Claim ID:</strong> {{ notification.claimId }}</p>
+                
+                  <!-- Expanded content -->
+                  <div  [ngStyle]="{ display: expandedIndex === i ? 'block' : 'none' }" class="notification-content">
+                   
+                    <p><strong>Created on:</strong> {{ notification.created | date: 'fullDate' }} at {{ notification.created | date: 'shortTime' }}</p>
+                    <p>Details about the notification: {{ notification.description }}</p>
+                    
+                    <!-- <div class="notification-actions">
+                      <button class="read-btn" (click)="markAsRead(i, $event)">✔ Read</button>
+                      <button class="claim-btn" (click)="goToClaim(i, $event)">Go to Claim</button>
+                    </div> -->
+                  </div>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+         
+        </div>
+      </div>
+    </div>
+</div>
+   
+   

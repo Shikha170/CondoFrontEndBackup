@@ -1,0 +1,14 @@
+* {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Trebuchet MS', sans-serif; 
+    font-weight: bold;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Ensures content fits within the viewport */
+    overflow: hidden;
+}

@@ -1,0 +1,51 @@
+<div class="container min-vh-100 flex-column justify-content-between">
+  <h1 class="mb-1 ps-0 fs-3 fw-bold pt-1 pl-0 pb-1" style="color: #5F99AE;">Policy Information</h1>
+<div>
+  <form #formRef="ngForm" style="font-size: 1.0rem;" class="row flex-grow-1">
+    <div class="col-6">
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Policy Number</label>
+      <input class="form-control" type="text" [(ngModel)]="PolicyId" name="policyNumber" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['PolicyId']?.valid"></small>
+    </div>
+
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Filing Date</label>
+      <input class="form-control" type="date" [(ngModel)]="dateOfBirth" name="dateOfBirth" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['dateOfBirth']?.valid">Required</small>
+    </div>
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Insured Name</label>
+      <input class="form-control" type="text" [(ngModel)]="insuredName" name="insuredName" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['insuredName']?.valid">Required</small>
+    </div>
+  </div>
+  <div class="col-6">
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Email</label>
+      <input class="form-control" type="email" [(ngModel)]="email" name="email" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['email']?.valid">Enter a valid email.</small>
+    </div>
+  
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Contact Number</label>
+      <input class="form-control" type="tel" [(ngModel)]="contactNumber" name="contactNumber" pattern="[0-9]{10}" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['contactNumber']?.valid">Enter a valid 10-digit phone number.</small>
+    </div>
+    <div class="mb-5">
+      <label class="form-label fw-semibold">Loss Date(Event Occured at)</label>
+      <input class="form-control" type="date"[(ngModel)]="expirationDate" name="expirationDate" required />
+      <small class="text-danger" *ngIf="formRef.submitted && !formRef.controls['expirationDate']?.valid">Expiration Date</small>
+    </div>
+  </div>
+    <!-- NEXT BUTTON at bottom with spacing -->
+    <div class="d-flex justify-content-end pb-5 mb-12">
+      <button class="btn btn-primary px-4 py-2"
+              type="submit"
+              (click)="formRef.valid && ValidatePolicyAndEmitData()"
+              [disabled]="!formRef.valid">
+        Next
+      </button>
+    </div>
+  </form>
+</div>

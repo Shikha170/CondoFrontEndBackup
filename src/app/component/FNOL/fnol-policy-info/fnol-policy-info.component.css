@@ -1,0 +1,12 @@
+.container {
+    margin-left: 10px;
+    height: 100vh; /* Set height so the content can scroll */
+    overflow-y: auto; /* Enables vertical scrolling */
+    display: block; /* Ensures default block layout */
+    
+  }
+  h1 {
+  
+    color:   #5F99AE;
+  }
+  

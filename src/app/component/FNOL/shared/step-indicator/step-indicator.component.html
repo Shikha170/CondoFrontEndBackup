@@ -1,0 +1,35 @@
+<div class="step-sidebar" >
+  <h1 class="mb-4 ps-3 fs-4 fw-semibold pt-5" style="color: #5F99AE;">FNOL Steps</h1>
+  <ul class="list-unstyled step-list pt-5 pl-2 ml-1">
+    <li [class.active]="currentStep >= 0">
+      <div class="step-dot"></div>
+      <div class="step-label fs-5">
+        <i class="bi bi-card-checklist me-2"></i> Policy Info
+      </div>
+    </li>
+    <li [class.active]="currentStep >= 1">
+      <div class="step-dot"></div>
+      <div class="step-label fs-5">
+        <i class="bi bi-geo-alt me-2"></i> Incident Details
+      </div>
+    </li>
+    <!-- <li [class.active]="currentStep >= 2">
+      <div class="step-dot"></div>
+      <div class="step-label fs-5">
+        <i class="bi bi-clipboard-check me-2"></i> Claim Details
+      </div>
+    </li> -->
+    <li [class.active]="currentStep >= 2">
+      <div class="step-dot"></div>
+      <div class="step-label fs-5">
+        <i class="bi bi-upload me-2"></i> Upload Evidence
+      </div>
+    </li>
+    <li [class.active]="currentStep >= 3">
+      <div class="step-dot"></div>
+      <div class="step-label fs-5">
+        <i class="bi bi-eye me-2"></i> Review & Submit
+      </div>
+    </li>
+  </ul>
+</div>

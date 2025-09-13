@@ -1,0 +1,93 @@
+<app-common></app-common>
+<!-- <p>Home works!</p>
+  <div class="card flex justify-center">
+      <p-button label="Check"></p-button>
+  </div> -->
+  <div class="topmost-div" style="box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); max-height: 80vh; max-width: 90vw; padding: 20px; overflow: auto;"[ngStyle]="{ left: isCollapsed ? '6%' : '20%', width: isCollapsed ? '80%' : '70%'}">
+      <!-- Header Section -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <h2 style="margin: 0; font-size: 16px;">Claim Number: {{ claimNumber }}</h2>
+          <div style="display: flex; gap: 10px;">
+              <p-button label="Print" [style]="{ 'background-color': '#4caf50', 'color': 'white', 'font-size': '10px' }" icon="pi pi-print" (click)="printClaim()"></p-button>
+              <p-button label="Edit" [style]="{ 'background-color': '#ffeb3b', 'color': 'black', 'font-size': '10px' }" icon="pi pi-pencil" (click)="editClaim()"></p-button>
+              <p-button label="Delete" [style]="{ 'background-color': '#f44336', 'color': 'white', 'font-size': '10px' }" icon="pi pi-trash" (click)="deleteClaim()"></p-button>
+              <p-button label="Back" [style]="{ 'background-color': '#2196f3', 'color': 'white', 'font-size': '10px' }" icon="pi pi-arrow-left" (click)="goBack()"></p-button>
+          </div>
+      </div>
+  
+      <!-- Horizontal Line -->
+      <hr style="border: 1px solid #ccc; margin-bottom: 20px;">
+  
+      <!-- Body Section -->
+      <div class="p-grid d-flex"  [style]="{'flex-wrap': 'wrap'}">
+          <!-- Left Column -->
+          <div class="p-col-5 text-center me-5" [style]="{'gap': '50px'}">
+              <img src="{{ profilePictureUrl }}" alt="Profile Picture" class="img-thumbnail"  [style]="{'max-height': '600px','max-width':'200px'}">
+          </div>
+  
+          <!-- Right Column -->
+          <div class="right p-col-6 ms-auto" style="margin-left: auto;">
+              <h4>Client Information</h4><br/>
+              <!-- Client Information -->
+              <div class="d-flex border p-3">
+                  <div class="p-col-6" style="margin-right: 460px;">
+                      <p class="border-bottom"><strong style="color: grey;">Name:</strong> <span style="color: black;">{{ clientInfo.name }}</span></p>
+                      <p class="border-bottom"><strong style="color: grey;">Gender:</strong> <span style="color: black;">{{ clientInfo.gender }}</span></p>
+                      <p class="border-bottom"><strong style="color: grey;">Email:</strong> <span style="color: black;">{{ clientInfo.email }}</span></p>
+                  </div>
+                  <div class="p-col-6">
+                      <p class="border-bottom"><strong style="color: grey;">Birthday:</strong> <span style="color: black;">{{ clientInfo.birthday }}</span></p>
+                      <p class="border-bottom"><strong style="color: grey;">Contact:</strong> <span style="color: black;">{{ clientInfo.contact }}</span></p>
+                      <p class="border-bottom"><strong style="color: grey;">Address:</strong> <span style="color: black;">{{ clientInfo.address }}</span></p>
+                  </div>
+              </div>
+              <!-- Claim Information -->
+              <h4 class="mb-4">Initiated Claim Information</h4>
+              <div class="mb-4 border p-3">
+             
+                  <p class="border-bottom"><strong style="color: grey;">Reference Code:</strong> <span style="color: black;">{{ claimInfo.refCode }}</span></p>
+                  <p class="border-bottom">
+                      <strong style="color: grey;">Insurance Policy:</strong> <span style="color: black;" class="me-3">{{ claimInfo.policyDocument }}</span>
+                      <p-button label="Profile" icon="pi pi-download"  [style]="{ 'font-size': '10px' }" />
+                  </p>
+                  <p class="border-bottom"><strong style="color: grey;">Category:</strong> {{ claimInfo.category }}</p>
+                  <p class="border-bottom"><strong style="color: grey;">Registration Date:</strong> <span style="color: black;">{{ claimInfo.registrationDate }}</span></p>
+                  <div class="p-grid d-flex">
+                      <div class="p-col-6" style="margin-right: 460px;">
+                          <p class="border-bottom"><strong style="color: grey;">Expiration Date:</strong> <span style="color: black;">{{ claimInfo.expirationDate }}</span></p>
+                          <p class="border-bottom"><strong style="color: grey;">Duration:</strong> {{ claimInfo.duration }}</p>
+                      </div>
+                      <div class="p-col-6" >
+                          <p class="border-bottom"><strong style="color: grey;">Status:</strong> <span style="color: black;">{{ claimInfo.status }}</span></p>
+                          <p class="border-bottom"><strong style="color: grey;">Cost:</strong><span style="color: black;">{{ claimInfo.cost }}</span></p>
+                      </div>
+                  </div>
+                  
+                  <p class="border-bottom"><strong style="color: grey;">Loss Detail:</strong> <span style="color: black;">{{ claimInfo.lossDetail }}</span></p>
+              </div>
+  
+              <!-- Reserve and Payment Information -->
+              <div class="">
+                  <h4>Payment Details</h4>
+                  <p-table [value]="paymentDetails" class="table table-bordered">
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th>Line</th>
+                              <th>Reserve (Loss)</th>
+                              <th>Reserve (Expense)</th>
+                              <th>How Much We Will Pay</th>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-payment>
+                          <tr>
+                              <td>{{ payment.line }}</td>
+                              <td>{{ payment.reserveLoss }}</td>
+                              <td>{{ payment.reserveExpense }}</td>
+                              <td>{{ payment.amountToPay }}</td>
+                          </tr>
+                      </ng-template>
+                  </p-table>
+              </div>
+          </div>
+      </div>
+  </div>

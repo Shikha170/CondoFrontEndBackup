@@ -1,0 +1,16 @@
+.container {
+  margin-left: 10px;
+  max-height: 100vh; /* Restricts height to viewport size */
+  overflow-y: auto; /* Enables scrolling when content overflows */
+  display: flex;
+  flex-direction: column; /* Stacks child elements vertically */
+  
+}
+h1 {
+  color: #343a40;
+}
+.row {
+  height: auto; /* Let the height adjust based on content */
+  overflow-y: auto; /* Enables vertical scrolling */
+}
+

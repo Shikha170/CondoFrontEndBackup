@@ -1,0 +1,88 @@
+<div class="d-flex vh-100 overflow-hidden">
+  <!-- Sidebar -->
+  <aside class="bg-light border-end p-4" style="width: 18rem; overflow-y: auto;">
+    <!-- Profile image -->
+    <div class="position-sticky top-0 pt-3 pb-3 bg-light z-3">
+      <div class="d-flex flex-column align-items-center mt-4">
+        <img
+          src="https://www.billboard.com/wp-content/uploads/2024/01/Britney-Spears-1999-billboard-1548.jpg?w=942&h=623&crop=1" 
+          alt="Profile Picture"
+          class="rounded-circle border border-white shadow-sm object-fit-cover"
+          style="width: 10rem; height: 10rem;"
+        />
+        <h2 class="mt-4 fw-semibold text-dark fs-4">{{this.selectedUser.username}}</h2>
+        <p class="text-muted small">Broker ID: BRK12345</p>
+        <h3 class="mt-2 fw-semibold text-dark fs-6">Berkshire Hathaway Inc.</h3>
+        <p class="text-muted small mb-3">katie3bowler&#64;bhsi.com</p>
+      </div>
+      <hr class="my-3 text-secondary" />
+    </div>
+
+    <!-- Accordion-like sections -->
+    <details open class="mb-3 mt-2">
+      <summary class="d-flex justify-content-between fw-semibold px-2 py-2 rounded hover-shadow">
+        <span>Basic Information</span>
+        <svg class="bi bi-chevron-down rotate" width="16" height="16"><use xlink:href="#chevron-down"/></svg>
+      </summary>
+      <ul class="border-start ps-3 mt-2 small">
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Full name</a></li>
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Profile picture</a></li>
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Contact Information</a></li>
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Job role</a></li>
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Company Details</a></li>
+        <li><a routerLink="/personal-details" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Employee ID</a></li>
+      </ul>
+    </details>
+
+    <!-- Repeat the same pattern for all other <details> sections like Professional Details, Accounts, Activity etc. -->
+
+    <!-- Example for Help and support -->
+    <details open class="mb-3 mt-2">
+      <summary class="d-flex justify-content-between fw-semibold px-2 py-2 rounded hover-shadow">
+        <span>Help and support</span>
+        <svg class="bi bi-chevron-down rotate" width="16" height="16"><use xlink:href="#chevron-down"/></svg>
+      </summary>
+      <ul class="border-start ps-3 mt-2 small">
+        <li><a [routerLink]="['help-support']" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">Help centre</a></li>
+        <li><a routerLink="help-support" routerLinkActive="text-primary fw-semibold" class="d-block py-1 text-dark ps-3 hover-link">FAQ</a></li>
+      </ul>
+    </details>
+  </aside>
+
+  <!-- Main Content -->
+  <main *ngIf="currentUrl === '/user-profile'" class="flex-grow-1 overflow-auto p-4 bg-white pt-5">
+    <div class="container px-4">
+      <h1 class="fs-2 fw-semibold mb-4 border-bottom pb-2 text-dark">Profile Overview</h1>
+      <div class="row row-cols-1 row-cols-md-2 g-4 text-dark fs-6">
+        <div><strong class="text-muted">Employee Code:</strong> <span class="ms-2">BRK12345</span></div>
+        <div><strong class="text-muted">Full Name:</strong> <span class="ms-2">{{this.selectedUser.username}}</span></div>
+        <div><strong class="text-muted">Email:</strong> <span class="ms-2">{{this.selectedUser.email}}</span></div>
+        <div><strong class="text-muted">Job Role:</strong> <span class="ms-2">{{this.selectedUser.role}} Broker</span></div>
+        <div><strong class="text-muted">Company:</strong> <span class="ms-2">Berkshire Hathaway Specialty Insurance</span></div>
+        <div><strong class="text-muted">Created Date:</strong> <span class="ms-2">{{this.selectedUser.createdDate
+        }}</span></div>
+        <div><strong class="text-muted">Country:</strong> <span class="ms-2">United States</span></div>
+        <div><strong class="text-muted">Capability:</strong> <span class="ms-2">Claims Management</span></div>
+        <div><strong class="text-muted">Domain:</strong> <span class="ms-2">Condo Insurance</span></div>
+      </div>
+    </div>
+
+    <div class="container mt-5 px-4">
+      <h1 class="fs-2 fw-semibold mb-4 border-bottom pb-3 text-dark">Claims Summary</h1>
+      <div class="d-flex flex-column flex-md-row justify-content-center align-items-start gap-4 mb-4">
+        <div class="position-relative" style="width: 12rem; height: 12rem;">
+          <canvas id="dummyDonutChart"></canvas>
+          <div class="position-absolute top-50 start-50 translate-middle fs-4 fw-bold text-success">65%</div>
+          <p class="text-center small text-muted mt-2">Accepted Claims</p>
+        </div>
+        <div style="width: 25rem; height: 25rem;">
+          <canvas id="claimsBarChart"></canvas>
+          <p class="text-center small text-muted mt-2">Claims Breakdown</p>
+        </div>
+      </div>
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <router-outlet *ngIf="currentUrl.includes('/help-support') && currentUrl !== '/user-profile'"></router-outlet>
+</div>

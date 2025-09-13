@@ -1,0 +1,185 @@
+<div class="quote-details-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h2 class="heading-title">Quote Details</h2>
+    </div>
+ 
+    <!-- Details Table Section -->
+    <div class="details-table-section">
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th colspan="2">Details Overview</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Name:</strong></td>
+            <td>{{ apiData?.name }}</td>
+          </tr>
+          <tr>
+            <td><strong>Contact:</strong></td>
+            <td>{{ apiData?.phoneNo }}</td>
+          </tr>
+          <tr>
+            <td><strong>Email:</strong></td>
+            <td>{{ apiData?.email }}</td>
+          </tr>
+          <tr>
+            <td><strong>Quote ID:</strong></td>
+            <td>{{ apiData?.quoteId }}</td>
+          </tr>
+          <tr>
+            <td><strong>Policy Start Date:</strong></td>
+            <td>{{ formatDate(apiData?.startDate) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Policy End Date:</strong></td>
+            <td>{{ formatDate(apiData?.endDate) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Plan Type</strong></td>
+            <td>{{ (apiData?.planType) }}</td>
+          </tr>
+ 
+          <tr>
+            <td><strong>Property Type:</strong></td>
+            <td>{{ apiData.propertyType }}</td>
+          </tr>
+          <tr>
+            <td><strong>Property Address:</strong></td>
+            <td>{{ apiData.propertyAddress }}</td>
+          </tr>
+          <tr>
+            <td><strong>Property Area:</strong></td>
+            <td>{{ apiData?.propertyArea }}</td>
+          </tr>
+          <tr>
+            <td><strong>Construction Type:</strong></td>
+            <td>{{ apiData?.constructionType }}</td>
+          </tr>
+          <tr>
+            <td><strong>Property Age:</strong></td>
+            <td>{{ apiData?.age }}</td>
+          </tr>
+          <tr>
+            <td><strong>City Tier:</strong></td>
+            <td>{{ apiData?.tier }}</td>
+          </tr>
+          <tr>
+            <td><strong>Fire Alarm:</strong></td>
+            <td>{{ apiData?.hasFireAlarm }}</td>
+          </tr>
+          <tr>
+            <td><strong>Sprinkler System:</strong></td>
+            <td>{{ apiData?.hasSprinklerSystem }}</td>
+          </tr>
+          <tr>
+            <td><strong>Security Cameras:</strong></td>
+            <td>{{ apiData?.hasSecurityCameras }}</td>
+          </tr>
+          <tr>
+            <td><strong>Security Guards:</strong></td>
+            <td>{{ apiData?.hasSecurityGuards }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <!-- Premium Summary Section -->
+    <div class="premium-summary-card">
+      <h3>Premium Summary</h3>
+      <hr />
+      <div class="premium-summary-content">
+        <!-- Building and Contents Sum Insured -->
+        <div>
+          <p><strong>Building Sum Insured:</strong> ₹{{ apiData?.buildingSumInsured }}</p>
+          <p><strong>Contents Sum Insured:</strong> ₹{{ apiData?.contentsSumInsured }}</p>
+          <p><strong>Total Sum Insured:</strong> ₹{{ (apiData?.buildingSumInsured + apiData?.contentsSumInsured) }}</p>
+        </div>
+        <hr />
+        <!-- GST and Broker Commission -->
+        <div>
+          <p><strong>GST: </strong>3%</p>
+          <p><strong>Broker Commission: </strong>5%</p>
+        </div>
+        <hr />
+        <!-- Coverage Amount and Final Premium -->
+        <div>
+          <p><strong>Coverage Amount:</strong> ₹{{ apiData?.finalCoverage }}</p>
+          <p><strong>Total Premium:</strong> ₹{{ apiData?.finalPremium }}</p>
+        </div>
+      </div>
+      <!-- Status -->
+      <p class="status">
+        <strong>Status:</strong>
+        <span style="color:orange;">{{ apiData?.status }}</span>
+      </p>
+    </div>
+   
+   
+    <p-dialog [(visible)]="displayModal" modal="true" header="Edit Quote">
+      <form #quoteForm="ngForm" style="font-family: 'Arial', sans-serif; margin: 10px;">
+          <table class="table table-bordered" style="width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px;">
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Quote ID:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">{{ apiData.quoteId }}</td>
+              </tr>
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Name:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">{{ apiData.name }}</td>
+              </tr>
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Start Date:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">{{ apiData.startDate | date: 'yyyy-MM-dd' }}</td>
+              </tr>
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">End Date:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">{{ apiData.endDate | date: 'yyyy-MM-dd' }}</td>
+              </tr>
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Coverage Amount:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">
+                      <input type="number" [(ngModel)]="apiData.finalCoverage" name="coverageAmount"
+                             style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;" />
+                  </td>
+              </tr>
+              <tr>
+                <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Premium Amount:</th>
+                <td style="padding: 8px; border: 1px solid #ddd;">
+                    <input type="number" [(ngModel)]="apiData.finalPremium" name="premiumAmount"
+                           style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;" />
+                </td>
+            </tr>
+              <tr>
+                  <th style="background-color: #f5f5f5; text-align: left; padding: 8px; border: 1px solid #ddd;">Status:</th>
+                  <td style="padding: 8px; border: 1px solid #ddd;">
+                      <select [(ngModel)]="apiData.status" name="status"
+                              style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+                          <option value="Quoted">Quoted</option>
+                          <option value="Bind">Bind</option>
+                          <option value="Declined">Declined</option>
+                  </select>
+                  </td>
+              </tr>
+          </table>
+          <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+              <button type="button" class="btn btn-primary"
+                      (click)="saveQuote()"
+                      style="background-color: #f39c12; color: white; padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                  Save
+              </button>
+              <button type="button" class="btn btn-secondary"
+                      (click)="displayModal=false"
+                      style="background-color: #6c757d; color: white; padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                  Cancel
+              </button>
+          </div>
+      </form>
+  </p-dialog>
+ 
+<div class="button-section">
+  <button class="btn btn-warning" style="background-color:#f39c12; color:white" (click)="editQuote()">Edit</button>
+  <button class="btn btn-warning" style="background-color:#6c757d; color:white"(click)="closeDialog()">Close</button>
+</div>
+ 

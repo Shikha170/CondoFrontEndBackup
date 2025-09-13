@@ -1,0 +1,79 @@
+<app-common></app-common>
+<div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+  {{ errorMessage }}
+</div>
+<div class="container-fluid" [ngStyle]="{ left: isCollapsed ? '9%' : '20%', width: isCollapsed ? '90%' : '80%'}">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-auto p-0">
+      <app-step-indicator [steps]="steps" [currentStep]="currentStep"></app-step-indicator>
+    </div>
+
+    <!-- Main content area -->
+    <div class="col p-4">
+      <ng-container [ngSwitch]="currentStep">
+
+        <!-- Step 0: Policy Info -->
+        <app-fnol-policy-info
+          *ngSwitchCase="0"
+          [initialData]="policyFormData"
+          (formData)="onPolicyFormCaptured($event)">
+        </app-fnol-policy-info>
+
+        <!-- Step 1: Incident Details -->
+        <app-fnol-incident-details
+          *ngSwitchCase="1"
+          [initialData]="incidentFormData"
+          (prev)="goToStep(0)"
+          (formData)="onIncidentFormCaptured($event)">
+        </app-fnol-incident-details>
+
+        <!-- Step 2: Upload -->
+        <app-fnol-upload
+          *ngSwitchCase="2"
+          [uploadData]="uploadFormData"
+          (formData)="onUploadCompleted($event)"
+          (next)="goToStep(3)"
+          (prev)="goToStep(1)">
+        </app-fnol-upload>
+
+        <!-- Step 3: Review -->
+        <app-fnol-review-submit
+          *ngSwitchCase="3"
+          [policyData]="policyFormData"
+          [incidentData]="incidentFormData"
+          [uploadData]="uploadFormData"
+          (prev)="goToStep(2)"
+          (submit)="submitFnol($event)">
+        </app-fnol-review-submit>
+
+
+      </ng-container>
+    </div>
+  </div>
+  <div *ngIf="showConfirmation" class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex justify-content-center align-items-center z-3">
+    <div class="bg-white rounded p-5 text-center shadow-lg" style="max-width: 600px; width: 90%;">
+   
+      <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+      </div>
+
+      <h4 class="text-success mb-3 fw-bold">Claim Successfully Filed</h4>
+      <p class="mb-4">Your claim has been submitted successfully. Please review the claim details below before submitting your plan.</p>
+      <h5 class="mb-4 text-dark">Claim ID: <span class="text-primary">{{ claimDetails.claimId }}</span></h5>
+     
+      <p>Insured Name: <strong>{{ claimDetails.insuredName }}</strong></p>
+      <p>Loss Description: <strong>{{ claimDetails.lossDescription }}</strong></p>
+      <p>Coverage Limit: <strong>{{ claimDetails.coverageLimit | currency }}</strong></p>
+      <p>Deductible: <strong>{{ claimDetails.deductible | currency }}</strong></p>
+      <p>Expense Reserve: <strong>{{ claimDetails.expenseReserve| currency }}</strong></p>
+      <p>Claim Amount: <strong>{{ claimDetails.claimAmount | currency }}</strong></p>
+      <div class="d-flex justify-content-center gap-3">
+       
+        <button class="btn btn-outline-primary" (click)="downloadPdf()">Download Summary</button>
+        <button class="btn btn-secondary" (click)="closeConfirmation()">Close</button>
+        <button class="btn btn-primary me-2" [routerLink]="['/table-list2']"(click)="submitPlan()">Submit Plan</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+.bg-image {
+ 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top:14%;
+   left:10%;
+   width:80%;
+   
+  }
+   
+  .form-container {
+    width: 100%;
+  }
+   
+  .progress-bar {
+    margin-bottom: 20px;
+  }
+   
+  .upload-container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.file-upload-section {
+    margin-bottom: 30px;
+}
+
+.file-upload-buttons button {
+    margin-right: 10px;
+}
+
+.preview-section {
+    margin-top: 20px;
+}
+
+.preview-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.preview-item img {
+    max-width: 80px;
+    max-height: 80px;
+    margin-right: 20px;
+    border-radius: 4px;
+}
+
+.preview-item p {
+    margin-right: 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.preview-item button {
+    margin-left: auto;
+}

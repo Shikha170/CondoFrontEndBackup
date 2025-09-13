@@ -1,0 +1,43 @@
+/* Set font size for <p> tags */
+p {
+    font-size: 14px;
+    margin: 0; /* Optional: Removes default margin */
+    
+}
+.topmost-div {
+    border-top: 5px solid; /* Sets the thickness of the border */
+    border-image: linear-gradient(to right, #8B4513, #D2691E, #A0522D); /* Brown gradient colors */
+    border-image-slice: 1; /* Ensures the gradient fills the border */
+    position: absolute;
+    top:15%;
+    left:6%;
+}
+/* Define full-line rows with borders */
+div.row-details {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc; /* Uniform border for full rows */
+    padding: 10px; /* Adds spacing inside the border */
+    border-radius: 5px; /* Optional: Adds rounded corners */
+    margin-bottom: 10px; /* Adds spacing between rows */
+    width: 100%; /* Ensure rows span the full width */
+}
+
+/* Style the table for a professional look */
+.table.table-bordered {
+
+    font-size: 14px; /* Font size for table content */
+    text-align: left;
+}
+
+.table.table-bordered th, .table.table-bordered td {
+    border: 1px solid #ccc; /* Borders between cells */
+
+}
+
+.thead-dark {
+    background-color: #343a40; /* Dark header background */
+    color: white; /* White text for headers */
+}
+
+

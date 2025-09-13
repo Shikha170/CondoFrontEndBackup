@@ -1,0 +1,41 @@
+.step-sidebar {
+  width:200px;
+  top: 0;
+  height: 100vh;
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  z-index: 100;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 2rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #adb5bd;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 5px;
+}
+
+.step-label {
+  font-size:10px;
+  font-weight: 500;
+}
+
+.step-list li.active .step-dot {
+  background-color:#4e83ab;
+}
+
+.step-list li.active .step-label {
+  color: #000;
+}

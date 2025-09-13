@@ -1,0 +1,253 @@
+<div class="container-fluid p-3" style="background-color: rgba(240, 248, 255, 0.847);">
+    <div class="row p-3">
+        <div class="col-8 p-3 px-5">
+ 
+            <div class="row  mb-3 border border-2 py-3" style="border-radius:5px">
+                <div class="col-12">
+                    <!-- Header -->
+                    <div class="header d-flex justify-content-between">
+                        <div class="text-start">
+                            <div>Quote No</div>
+                            <div class="fw-bold">12345</div> <!-- Value for Quote No -->
+                        </div>
+                        <div class="text-start">
+                            <div>Category</div>
+                            <div class="fw-bold">Business</div> <!-- Value for Category -->
+                        </div>
+                        <div class="text-start">
+                            <div>Start Date</div>
+                            <div class="fw-bold">2025-04-01</div> <!-- Value for Start Date -->
+                        </div>
+                        <div class="text-start">
+                            <div>Expiration Date</div>
+                            <div class="fw-bold">2025-05-01</div> <!-- Value for Expiration Date -->
+                        </div>
+                    </div>
+                   
+                   
+                </div>
+            </div>
+            <div class="row  mb-3 border border-2 py-3" style="border-radius:5px">
+                <div class="col-12">
+                    <div class="card">
+                        <p-tabs value="0">
+                            <p-tablist>
+                                <p-tab value="0">Demographics</p-tab>
+                                <p-tab value="1">Quote Info</p-tab>
+                                <p-tab value="2">Documents</p-tab>
+                            </p-tablist>
+                            <p-tabpanels>
+                                <p-tabpanel value="0">
+                                    <p class="m-0">
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                                        dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+                                        ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+                                        nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+                                        anim id est laborum.
+                                    </p>
+                                </p-tabpanel>
+                                <p-tabpanel value="1">
+                                    <div class="demographics mb-3">
+                                        <div class="row">
+                                            <!-- Row 1 -->
+                                            <div class="col-6">
+                                                <p><strong>Provider Name:</strong> ABC Insurance Co.</p>
+                                                <p><strong>Policy Start Date:</strong> 2025-01-01</p>
+                                            </div>
+                                            <div class="col-6">
+                                                <p><strong>Payer Name:</strong> XYZ Financial Services</p>
+                                                <p><strong>Covered:</strong> Yes</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="premium-table">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Installment No.</th>
+                                                    <th>Payment Date</th>
+                                                    <th>Amount Paid</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>2025-02-01</td>
+                                                    <td>$500</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>2025-03-01</td>
+                                                    <td>$500</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td>2025-04-01</td>
+                                                    <td>$500</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </p-tabpanel>
+                                <p-tabpanel value="2">
+                                    <div class="uploaded-documents">
+                                        <ul class="list-group">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>Document 1: Policy Details.pdf</span>
+                                                <button class="btn btn-link p-0" (click)="openModal('PolicyDetails.pdf')">
+                                                    <i class="fa fa-eye" aria-hidden="true"></i> <!-- Preview Icon -->
+                                                </button>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>Document 2: Coverage Statement.docx</span>
+                                                <button class="btn btn-link p-0" (click)="openModal('PolicyDetails.pdf')">
+                                                    <i class="fa fa-eye" aria-hidden="true"></i> <!-- Preview Icon -->
+                                                </button>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>Document 3: Premium Installments.xlsx</span>
+                                                <button class="btn btn-link p-0" (click)="openModal('PolicyDetails.pdf')">
+                                                    <i class="fa fa-eye" aria-hidden="true"></i> <!-- Preview Icon -->
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <!-- Bootstrap Modal -->
+                                    <div id="documentModal" class="modal fade" tabindex="-1" role="dialog">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Document Preview</h5>
+                                                    <button type="button" class="close" aria-label="Close" (click)="closeModal()">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <iframe id="documentPreview" src="" style="width: 100%; height: 500px;" frameborder="0"></iframe>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </p-tabpanel>
+ 
+                           
+                            </p-tabpanels>
+                        </p-tabs>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="row  mb-3 border border-2 py-3" style="border-radius:5px">
+                <div class="demographics mb-3">
+                    <div class="row">
+                        <!-- Row 1 -->
+                        <div class="col-6">
+                            <p><strong>Provider Name:</strong> ABC Insurance Co.</p>
+                            <p><strong>Policy Start Date:</strong> 2025-01-01</p>
+                        </div>
+                        <div class="col-6">
+                            <p><strong>Payer Name:</strong> XYZ Financial Services</p>
+                            <p><strong>Covered:</strong> Yes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+   
+        </div>
+        <div class="col-4 bg-success py-3">
+            <div class="card h-100">
+                <p-tabs value="0">
+                    <p-tablist>
+                        <p-tab value="0">Status<span style="font-size:10px!important"><fa-icon [icon]="one"></fa-icon></span></p-tab>
+                        <p-tab value="1">Notes<span style="font-size:10px!important"><fa-icon [icon]="one"></fa-icon></span></p-tab>
+                        <p-tab value="2">Tasks<span style="font-size:10px!important"><fa-icon [icon]="one"></fa-icon></span></p-tab>
+                    </p-tablist>
+                    <p-tabpanels>
+                        <p-tabpanel value="0">
+                            <div class="card p-0 py-3">
+                                <p-timeline [value]="events" align="alternate" styleClass="customized-timeline">
+                                    <ng-template #marker let-event>
+                                        <span class=" flex w-8 h-8 items-center justify-center text-white rounded-full z-10 shadow-sm fs-6">
+                                            <i class="fa-solid fa-circle-dot" style="color: black;"></i>
+                                        </span>
+                                    </ng-template>
+                                    <ng-template #content let-event>
+                                        <p-card [header]="event.status" [subheader]="event.date" class="fs-6">
+                                            <img *ngIf="event.image" [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + event.image" [alt]="event.name" width="200" class="shadow" />
+                                            <p style="font-size: 12px;">
+                                                Lorem ipsum
+                                            </p>
+                                           
+                                        </p-card>
+                                    </ng-template>
+                                </p-timeline>
+                            </div>
+                           
+                       
+                        </p-tabpanel>
+                        <p-tabpanel value="1">
+                            <p-tabs value="0">
+                                <p-tablist>
+                                    <p-tab value="0"><p-button label="Active" /></p-tab>
+                                    <p-tab value="1" class="me-2"><p-button label="Resolved" /></p-tab>
+                                    <p-tab value="2" class="ms-5"> <p-tag class="fa-solid fa-square-plus" value="New" (click)="showDialog()" label="Show" /> </p-tab>
+                                 </p-tablist>
+                                 <p-tabpanels>
+                                    <p-tabpanel value="0">
+                                         <p-card header="Simple Card">
+                                            <p class="m-0"> Lorem ipsum dolor sit amet... </p>
+                                        </p-card>
+                                    </p-tabpanel>
+                                    <p-tabpanel value="1">
+                                        <p class="m-0">
+                                            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                                            doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                                            veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim
+                                            ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur
+                                           
+                                            magni dolores eos qui ratione voluptatem sequi nesciunt. Consectetur,
+                                            adipisci velit, sed quia non numquam eius modi.
+                                        </p>
+                                     </p-tabpanel>
+                                     <p-tabpanel value="2">
+                                        <div class="card flex justify-center">
+                                            <p-dialog header="Add Note" [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false">
+                                                <p>Note Title</p>
+                                                <p-floatlabel variant="in">
+                                                    <input pInputText id="in_label" [(ngModel)]="value1" autocomplete="off" class="w-100"/>
+                                                     <label for="in_label">In Label</label>
+                                                </p-floatlabel>
+                                                <p>Note Description</p>
+                                                <p-floatlabel variant="in" class="w-100 mt-3">
+                                                    <textarea pTextarea id="over_label" [(ngModel)]="value2" rows="3" cols="76" style="resize: none" class="h-full"></textarea>
+                                                    <label for="in_label">In Label</label>
+                                                </p-floatlabel>
+                                                <ng-template #footer>
+                                                     <p-button label="Cancel" [text]="true" severity="secondary" (click)="visible = false" />
+                                                    <p-button label="Save" [outlined]="true" severity="primary" (click)="visible = false" />
+                                                </ng-template>
+                                            </p-dialog>
+                                        </div>
+                                    </p-tabpanel>
+                                </p-tabpanels>
+                            </p-tabs>
+                        </p-tabpanel>
+                        <p-tabpanel value="2">
+                            <p class="m-0">
+                                Lorem ipsum
+                            </p>
+                        </p-tabpanel>
+                    </p-tabpanels>
+                </p-tabs>
+            </div>
+ 
+        </div>
+    </div>
+   
+   
+   
+</div>
+ 

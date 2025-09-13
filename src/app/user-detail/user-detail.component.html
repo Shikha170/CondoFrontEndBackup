@@ -1,0 +1,126 @@
+ 
+<app-common></app-common>
+<p-toast></p-toast>
+<div class="bg-image ms-4" >
+  <div class="form-container shadow-lg p-5 bg-white rounded my-5" style=" box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); max-height: 70vh; max-width: 90vw; padding: 20px; overflow: auto;" [ngStyle]="{ left: isCollapsed ? '6%' : '20%', width: isCollapsed ? '90%' : '80%'}">
+    <p-progressBar
+      [value]="progress"
+      [style]="{'height': '20px', 'width': '100%'}"
+      [color]="progressColor">
+    </p-progressBar>
+    <div *ngIf="currentSection === 1">
+      <h3 class="text-center">Section 1: Basic Information</h3>
+      <form [formGroup]="basicInfoForm" (ngSubmit)="nextSection()">
+        <div class="form-group mb-3">
+          <label for="fullName">Full Name</label>
+          <input pInputText formControlName="fullName" class="form-control" id="fullName" />
+          <small *ngIf="basicInfoForm.get('fullName')?.invalid && basicInfoForm.get('fullName')?.touched" class="text-danger">Full Name is required.</small>
+        </div>
+        <div class="form-group mb-3">
+          <label for="dob">Date of Birth</label>
+          <input type="date" formControlName="dob" class="form-control py-2" id="dob" (change)="calculateAge()" />
+          <small *ngIf="basicInfoForm.get('dob')?.invalid && basicInfoForm.get('dob')?.touched" class="text-danger">Date of Birth is required.</small>
+        </div>
+        <div class="form-group mb-3">
+          <label for="age">Age</label>
+          <input pInputText formControlName="age" class="form-control" id="age" readonly />
+        </div>
+        <div class="form-group mb-3">
+          <label for="gender">Gender</label>
+          <p-dropdown [options]="genders" formControlName="gender" class="form-select"></p-dropdown>
+          <small *ngIf="basicInfoForm.get('gender')?.invalid && basicInfoForm.get('gender')?.touched" class="text-danger">Gender is required.</small>
+        </div>
+        <div class="form-group mb-3">
+          <label for="email">Email Address</label>
+          <input type="email" formControlName="email" class="form-control py-2" id="email" />
+          <small *ngIf="basicInfoForm.get('email')?.invalid && basicInfoForm.get('email')?.touched" class="text-danger">Email is required and must be valid.</small>
+        </div>
+        <!-- <button pButton type="button" label="Next" class="btn btn-primary mt-3" [disabled]="basicInfoForm.invalid" (click)="nextSection()"></button> -->
+        <div class="button-container" style="display: flex; justify-content: center;">
+          <button
+            pButton
+            type="button"
+            label="Next"
+            class="btn btn-primary mt-3 p-3 px-5"
+            [disabled]="basicInfoForm.invalid"
+            (click)="nextSection()">
+          </button>
+        </div>
+      </form>
+    </div>
+ 
+    <div *ngIf="currentSection === 2">
+      <h3 class="text-center">Section 2: Additional Information</h3>
+      <form [formGroup]="additionalInfoForm" (ngSubmit)="onSubmit()">
+        <div class="form-group my-3">
+          <label for="contactNumber">Contact Number</label>
+          <input pInputText formControlName="contactNumber" class="form-control" id="contactNumber" />
+          <small *ngIf="additionalInfoForm.get('contactNumber')?.invalid && additionalInfoForm.get('contactNumber')?.touched" class="text-danger">Contact Number is required.</small>
+        </div>
+       
+        <div class="form-group mb-3">
+          <label for="pan">PAN Number</label>
+          <input pInputText formControlName="pan" class="form-control" id="pan" />
+          <small *ngIf="additionalInfoForm.get('pan')?.invalid && additionalInfoForm.get('pan')?.touched" class="text-danger">PAN Number is required.</small>
+        </div>
+        <div class="form-group mb-3">
+          <label for="aadhaar">Aadhaar Number</label>
+          <input pInputText formControlName="aadhaar" class="form-control" id="aadhaar" />
+          <small *ngIf="additionalInfoForm.get('aadhaar')?.invalid && additionalInfoForm.get('aadhaar')?.touched" class="text-danger">Aadhaar Number is required.</small>
+        </div>
+        <div class="form-group mb-3">
+          <label for="passport">Passport Number (Optional)</label>
+          <input pInputText formControlName="passport" class="form-control" id="passport" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="address">Residential Address</label>
+          <textarea formControlName="address" rows="3" class="form-control" id="address"></textarea>
+        </div>
+        <!-- <button pButton type="button" label="Back" class="btn btn-secondary mt-3" (click)="previousSection()"></button>
+        <button pButton type="submit" label="Submit" class="btn btn-success mt-3" [disabled]="additionalInfoForm.invalid"></button> -->
+        <div class="button-container" style="display: flex; justify-content: center;">
+          <button
+            pButton
+            type="button"
+            label="Back"
+            class="btn btn-secondary mt-3 p-3 px-5"
+            [disabled]="basicInfoForm.invalid"
+            
+            (click)="previousSection()">
+          </button>
+      
+          <button
+            pButton
+            type="submit"
+            label="Submit"
+            class="btn btn-success mt-3 ms-3 p-3 px-5"
+            [disabled]="additionalInfoForm.invalid"
+            (click)="onSubmit()"
+
+           
+            >
+          </button>
+   
+         
+        </div>
+      </form>
+    </div>
+    
+  </div>
+ 
+</div>
+ <p-dialog
+    header="Quote Number"
+    [(visible)]="showQuoteModal"
+    [modal]="true"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+  >
+  <div *ngIf="quoteNumber" class="quote-number mt-3 text-center">
+    <h4>Your Quote Number: {{ quoteNumber }}</h4>
+    <p class="text-secondary">Please keep this number for future reference.</p>
+    <p-button [routerLink]="['/form-details']" label="Ok" severity="secondary" (click)="showQuoteModal = false" />
+ 
+  </div>
+</p-dialog>

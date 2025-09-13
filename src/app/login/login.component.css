@@ -1,0 +1,150 @@
+/* Container Styling */
+.container {
+margin-top: 80px;
+  height: 450px;
+  width: 60%;
+  background: 
+    url('https://vlginsure.com/wp-content/uploads/2023/05/Why-Condo-Insurance-is-a-MUST-for-Every-Condo-Owner--scaled.jpg') no-repeat center center;
+  background-size: cover;
+  border-radius: 30px;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Left Section */
+.left {
+  width:50%;
+  background: #6ea2b5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  margin-right:80px;
+  border-radius: 30px 0 0 30px;
+  box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.left p {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.left a {
+  font-size: 16px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 0.3s ease;
+}
+
+.left a:hover {
+  color: #ffe5d0;
+}
+
+.left button {
+  width: 200px;
+  background-color: transparent;
+  border: 2px solid white;
+  padding: 8px 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.left button:hover {
+  background-color: white;
+  color:  #6ea2b5;
+  transform: scale(1.05);
+}
+
+/* Right Section */
+.right {
+  width: 55%;
+  border-radius: 0 30px 30px 0;
+  box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  transition: all 0.5s ease; /* Smooth resizing transition */
+}
+
+.right h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: white; /* Updated to white */
+  margin-bottom: 20px;
+}
+
+.input-container {
+  width: 90%;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+}
+
+.input-container i {
+  margin-right: 10px;
+  color: #6ea2b5;
+  font-size: 18px;
+}
+
+.input-container input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+/* Register Button Styling */
+button {
+  width: 80%;
+  padding: 12px;
+  background: #6ea2b5;/* Stronger gradient */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Add shadow for depth */
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  background-color: #6ea2b5;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.right p {
+  margin: 20px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: white; /* Updated to white for better visibility */
+}
+
+
+
+.footer {
+  text-align: center;
+  font-size: 10px; 
+  color: white;
+}
